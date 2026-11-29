@@ -1,0 +1,123 @@
+
+-- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
+
+-- TABLE 1: CLUSTERS
+
+CREATE TABLE IF NOT EXISTS clusters (
+    cluster_id INT PRIMARY KEY,
+    cluster_name VARCHAR(100) NOT NULL,
+    region VARCHAR(100),
+    cluster_manager VARCHAR(100)
+);
+
+
+-- TABLE 2: SITES
+
+CREATE TABLE IF NOT EXISTS sites (
+    site_id INT PRIMARY KEY,
+    site_name VARCHAR(100) NOT NULL,
+    location VARCHAR(150),
+    cluster_id INT NOT NULL,
+    site_type VARCHAR(50),
+
+    FOREIGN KEY (cluster_id)
+    REFERENCES clusters(cluster_id)
+);
+
+
+-- TABLE 3: TECHNICIANS
+
+CREATE TABLE IF NOT EXISTS technicians (
+    technician_id INT PRIMARY KEY,
+    technician_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    cluster_id INT NOT NULL,
+
+    FOREIGN KEY (cluster_id)
+    REFERENCES clusters(cluster_id)
+);
+
+
+-- TABLE 4: VENDORS
+
+CREATE TABLE IF NOT EXISTS vendors (
+    vendor_id INT PRIMARY KEY,
+    vendor_name VARCHAR(100) NOT NULL,
+    service_category VARCHAR(100)
+);
+
+
+-- TABLE 5: FAULTS
+
+CREATE TABLE IF NOT EXISTS faults (
+    fault_id INT PRIMARY KEY,
+    site_id INT NOT NULL,
+    technician_id INT,
+    vendor_id INT,
+    fault_category VARCHAR(100),
+    severity VARCHAR(30),
+    reported_at DATETIME NOT NULL,
+    resolved_at DATETIME,
+    status VARCHAR(30),
+
+    FOREIGN KEY (site_id)
+    REFERENCES sites(site_id),
+
+    FOREIGN KEY (technician_id)
+    REFERENCES technicians(technician_id),
+
+    FOREIGN KEY (vendor_id)
+    REFERENCES vendors(vendor_id)
+);
+
+
+-- TABLE 6: MAINTENANCE
+
+CREATE TABLE IF NOT EXISTS maintenance (
+    maintenance_id INT PRIMARY KEY,
+    site_id INT NOT NULL,
+    technician_id INT,
+    vendor_id INT,
+    maintenance_type VARCHAR(100),
+    scheduled_date DATE,
+    completed_date DATE,
+    status VARCHAR(30),
+
+    FOREIGN KEY (site_id)
+    REFERENCES sites(site_id),
+
+    FOREIGN KEY (technician_id)
+    REFERENCES technicians(technician_id),
+
+    FOREIGN KEY (vendor_id)
+    REFERENCES vendors(vendor_id)
+);
+
+
+-- TABLE 7: POWER CONSUMPTION
+
+CREATE TABLE IF NOT EXISTS power_consumption (
+    record_id INT PRIMARY KEY,
+    site_id INT NOT NULL,
+    diesel_consumption DECIMAL(10,2),
+    electricity_consumption DECIMAL(10,2),
+    reporting_date DATE,
+
+    FOREIGN KEY (site_id)
+    REFERENCES sites(site_id)
+);
+
+
+-- TABLE 8: SITE PERFORMANCE
+
+CREATE TABLE IF NOT EXISTS site_performance (
+    record_id INT PRIMARY KEY,
+    site_id INT NOT NULL,
+    uptime_hours DECIMAL(8,2),
+    downtime_hours DECIMAL(8,2),
+    availability_percentage DECIMAL(5,2),
+    reporting_month DATE,
+
+    FOREIGN KEY (site_id)
+    REFERENCES sites(site_id)
+);
