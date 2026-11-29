@@ -1,4 +1,4 @@
-NSERT INTO maintenance
+INSERT INTO maintenance
 (site_id, technician_id, vendor_id,
  maintenance_type, maintenance_date, maintenance_status)
 VALUES
