@@ -1,4 +1,4 @@
 
-SQL Scripts
+# SQL Scripts
 
-This folder contains all SQL scripts developed for the Telecom Infrastructure Operations Analytics project.
+This folder contains screenshots of SQL queries and their outputs.
