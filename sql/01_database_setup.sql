@@ -1,5 +1,5 @@
-CREATE DATABASE telecom_operations;
+-- Project: Telecom Infrastructure Operations Analytics
+-- Database: Automatically assigned by the online compiler
 
-USE telecom_operations;
-
-SHOW DATABASES;
+SELECT DATABASE();
+SELECT VERSION();
