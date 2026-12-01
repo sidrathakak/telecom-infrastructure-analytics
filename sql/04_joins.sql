@@ -1,7 +1,7 @@
 
 -- =====================================================
 -- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
--- FILE: 13_joins.sql
+-- FILE: 04_joins.sql
 -- PURPOSE: Relational analysis using SQL JOINs
 -- =====================================================
 
