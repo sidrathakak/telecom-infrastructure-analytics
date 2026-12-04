@@ -33,7 +33,7 @@ The project consists of eight tables:
 - DB Fiddle
 - GitHub
 
-- ## SQL Analysis – JOINs
+## SQL Analysis – JOINs
 
 JOIN operations were used to combine related tables and analyse telecom infrastructure operations.
 
