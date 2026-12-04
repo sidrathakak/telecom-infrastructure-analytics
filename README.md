@@ -106,6 +106,48 @@ The complete queries are available in [`05_advanced_sql.sql`](sql/05_advanced_sq
 
 Screenshots of the advanced SQL analysis are available in the [`advanced_sql_screenshots`](advanced_sql_screenshots/) folder.
 
+## Stage 6: Business Analysis Using SQL
 
+### Objective
+Analyse telecom infrastructure operations data to identify operational trends, fault patterns, maintenance performance, technician workload, vendor activity, site uptime and diesel consumption.
+
+### Business Questions and Key Findings
+
+1. **Cluster-wise Operational Analysis:** All five clusters contain 20 sites each, with 18 active and 2 under maintenance.
+2. **Fault Severity Analysis:** High-severity faults account for 40% of the 20 recorded faults.
+3. **Technician Workload Analysis:** Four technicians are assigned 3 faults each, while two technicians have no recorded fault assignments.
+4. **Vendor Fault Analysis:** Each of the five vendors is associated with 4 recorded faults.
+5. **Maintenance Activity Analysis:** The dataset contains 20 maintenance activities across four categories, with 5 activities per category.
+6. **Site Uptime Analysis:** Site-045 has the lowest recorded uptime at 96%.
+7. **Cluster-wise Fault Analysis:** Cluster Alpha accounts for 10 of the 20 recorded faults.
+8. **Maintenance Status Analysis:** 15 activities are completed and 5 are pending.
+9. **Diesel Consumption Analysis:** Site-023 has the highest recorded diesel consumption at 20 litres.
+10. **Average Uptime by Cluster:** Cluster Alpha has the highest average uptime at 98.41%.
+
+### Key Business Recommendations
+
+- Prioritise investigation of high-severity faults and sites with lower uptime.
+- Review technician workload distribution and fault assignments.
+- Follow up on pending maintenance activities.
+- Investigate diesel consumption alongside grid availability and battery backup.
+- Examine Cluster Alpha's fault concentration and Cluster Epsilon's comparatively lower average uptime.
+
+### SQL Concepts Applied
+
+- Multi-table JOINs
+- Aggregate functions: COUNT(), SUM(), AVG()
+- GROUP BY and ORDER BY
+- CASE statements
+- Subqueries and CTEs
+- Window functions
+- Data interpretation and business recommendations
+
+### Data Limitations
+
+This project uses fictional data. Performance records are available for only 25 of the 100 sites, while power consumption, fault and maintenance records cover smaller subsets. Findings therefore describe the available records and should not be treated as complete operational measurements for all sites.
+
+### Screenshots
+
+See [Business Analysis Screenshots](screenshots/business_analysis_screenshots/) for selected SQL queries and their outputs.
 
 
