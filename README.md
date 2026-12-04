@@ -18,14 +18,14 @@ The database contains fictional telecom operational data, including sites, clust
 
 The project consists of eight tables:
 
-1. clusters
-2. sites
-3. technicians
-4. vendors
-5. faults
-6. maintenance
-7. power_consumption
-8. site_performance
+1. `clusters`
+2. `sites`
+3. `technicians`
+4. `vendors`
+5. `faults`
+6. `maintenance`
+7. `power_consumption`
+8. `site_performance`
 
 ## Tools Used
 
@@ -33,7 +33,7 @@ The project consists of eight tables:
 - DB Fiddle
 - GitHub
 
-## SQL Analysis – JOINs
+## Stage 4: SQL Analysis – JOINs
 
 JOIN operations were used to combine related tables and analyse telecom infrastructure operations.
 
@@ -62,10 +62,9 @@ The complete queries are available in [`04_joins.sql`](sql/04_joins.sql).
 
 ### Screenshots
 
-Screenshots of the JOIN analysis results are available in the [`screenshots/joins`](screenshots/joins/) folder.
+Screenshots of the JOIN analysis results are available in the [JOIN Screenshots](screenshots/joins/) folder.
 
-
-## SQL Analysis – Advanced SQL
+## Stage 5: SQL Analysis – Advanced SQL
 
 Advanced SQL techniques were implemented to perform deeper analysis of telecom infrastructure operations.
 
@@ -91,8 +90,8 @@ Advanced SQL techniques were implemented to perform deeper analysis of telecom i
 
 ### Key Findings
 
-- 90 sites were operational, while 10 required maintenance.
-- Cluster Epsilon recorded the highest average downtime at 13.25 hours.
+- 90 sites were operational, while 10 were under maintenance.
+- Cluster Epsilon recorded the highest average downtime at 13.25 hours among the available performance records.
 - Site-045 recorded the highest downtime at 28.8 hours.
 - Site-044 recorded the lowest downtime at 0.72 hours.
 
@@ -104,18 +103,19 @@ The complete queries are available in [`05_advanced_sql.sql`](sql/05_advanced_sq
 
 ### Screenshots
 
-Screenshots of the advanced SQL analysis are available in the [`advanced_sql_screenshots`](advanced_sql_screenshots/) folder.
+Screenshots of the advanced SQL analysis are available in the [Advanced SQL Screenshots](screenshots/advanced_sql_screenshots/) folder.
 
 ## Stage 6: Business Analysis Using SQL
 
 ### Objective
-Analyse telecom infrastructure operations data to identify operational trends, fault patterns, maintenance performance, technician workload, vendor activity, site uptime and diesel consumption.
+
+Analyse telecom infrastructure operations data to identify operational trends, fault patterns, maintenance activity, technician workload, vendor activity, site uptime and diesel consumption.
 
 ### Business Questions and Key Findings
 
 1. **Cluster-wise Operational Analysis:** All five clusters contain 20 sites each, with 18 active and 2 under maintenance.
 2. **Fault Severity Analysis:** High-severity faults account for 40% of the 20 recorded faults.
-3. **Technician Workload Analysis:** Four technicians are assigned 3 faults each, while two technicians have no recorded fault assignments.
+3. **Technician Workload Analysis:** Four technicians have 3 recorded faults each, four have 2 each, and two have no recorded fault assignments.
 4. **Vendor Fault Analysis:** Each of the five vendors is associated with 4 recorded faults.
 5. **Maintenance Activity Analysis:** The dataset contains 20 maintenance activities across four categories, with 5 activities per category.
 6. **Site Uptime Analysis:** Site-045 has the lowest recorded uptime at 96%.
@@ -150,11 +150,8 @@ This project uses fictional data. Performance records are available for only 25 
 
 See [Business Analysis Screenshots](screenshots/business_analysis_screenshots/) for selected SQL queries and their outputs.
 
-
-## Detailed Business Analysis Report
+## Stage 7: Detailed Business Analysis Report
 
 A consolidated report covering the project's key findings, business recommendations, dataset overview and analytical limitations.
 
-[View Business Analysis Report](analysis/business_analysis_report.md)
-
-
+[View Detailed Business Analysis Report](analysis/business_analysis_report.md)
