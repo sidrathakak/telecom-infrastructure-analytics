@@ -151,3 +151,10 @@ This project uses fictional data. Performance records are available for only 25 
 See [Business Analysis Screenshots](screenshots/business_analysis_screenshots/) for selected SQL queries and their outputs.
 
 
+## Detailed Business Analysis Report
+
+A consolidated report covering the project's key findings, business recommendations, dataset overview and analytical limitations.
+
+[View Business Analysis Report](analysis/business_analysis_report.md)
+
+
