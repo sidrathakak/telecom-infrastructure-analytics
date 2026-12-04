@@ -65,5 +65,47 @@ The complete queries are available in [`04_joins.sql`](sql/04_joins.sql).
 Screenshots of the JOIN analysis results are available in the [`screenshots/joins`](screenshots/joins/) folder.
 
 
+## SQL Analysis – Advanced SQL
+
+Advanced SQL techniques were implemented to perform deeper analysis of telecom infrastructure operations.
+
+### Business Questions Addressed
+
+1. Classify sites based on their operational status.
+2. Analyse daily and monthly fault reporting trends.
+3. Combine site records from fault and maintenance tables.
+4. Identify sites with above-average downtime.
+5. Calculate average downtime across clusters.
+6. Rank sites based on downtime within each cluster.
+7. Create a reusable site performance report.
+
+### SQL Concepts Applied
+
+- CASE Statements
+- Date Functions
+- UNION and UNION ALL
+- Subqueries
+- Common Table Expressions (CTEs)
+- Window Functions
+- Views
+
+### Key Findings
+
+- 90 sites were operational, while 10 required maintenance.
+- Cluster Epsilon recorded the highest average downtime at 13.25 hours.
+- Site-045 recorded the highest downtime at 28.8 hours.
+- Site-044 recorded the lowest downtime at 0.72 hours.
+
+*Note: Findings are based on the fictional dataset and the 25 available site-performance records.*
+
+### SQL File
+
+The complete queries are available in [`05_advanced_sql.sql`](sql/05_advanced_sql.sql).
+
+### Screenshots
+
+Screenshots of the advanced SQL analysis are available in the [`advanced_sql_screenshots`](advanced_sql_screenshots/) folder.
+
+
 
 
