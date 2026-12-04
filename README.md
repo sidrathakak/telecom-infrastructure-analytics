@@ -29,7 +29,7 @@ The project consists of eight tables:
 
 ## Tools Used
 
-- MySQL 8.4
+- MySQL v9
 - DB Fiddle
 - GitHub
 
