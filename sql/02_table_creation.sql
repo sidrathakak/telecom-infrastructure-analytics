@@ -1,5 +1,21 @@
+-- ============================================================
+-- TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
+-- FILE: 01_create_tables.sql
+-- TARGET: MySQL 8.0+ (compatible with MySQL 9)
+-- ============================================================
 
--- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
+CREATE DATABASE IF NOT EXISTS MYDATA;
+USE MYDATA;
+
+-- Drop child tables before parent tables.
+DROP TABLE IF EXISTS site_performance;
+DROP TABLE IF EXISTS power_consumption;
+DROP TABLE IF EXISTS maintenance;
+DROP TABLE IF EXISTS faults;
+DROP TABLE IF EXISTS technicians;
+DROP TABLE IF EXISTS vendors;
+DROP TABLE IF EXISTS sites;
+DROP TABLE IF EXISTS clusters;
 
 -- 1. CLUSTERS
 CREATE TABLE clusters (
@@ -72,11 +88,12 @@ CREATE TABLE maintenance (
 CREATE TABLE power_consumption (
     consumption_id INT AUTO_INCREMENT PRIMARY KEY,
     site_id INT NOT NULL,
-    record_date DATE,
+    record_date DATE NOT NULL,
     energy_consumption_kwh DECIMAL(10,2),
     grid_availability_hours DECIMAL(5,2),
     diesel_consumption_liters DECIMAL(10,2),
     battery_backup_hours DECIMAL(5,2),
+    UNIQUE (site_id, record_date),
     FOREIGN KEY (site_id) REFERENCES sites(site_id)
 );
 
@@ -84,9 +101,10 @@ CREATE TABLE power_consumption (
 CREATE TABLE site_performance (
     performance_id INT AUTO_INCREMENT PRIMARY KEY,
     site_id INT NOT NULL,
-    report_date DATE,
+    report_date DATE NOT NULL,
     uptime_percentage DECIMAL(5,2),
     downtime_hours DECIMAL(6,2),
     total_faults INT DEFAULT 0,
+    UNIQUE (site_id, report_date),
     FOREIGN KEY (site_id) REFERENCES sites(site_id)
 );
