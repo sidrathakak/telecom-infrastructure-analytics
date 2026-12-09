@@ -1,5 +1,15 @@
--- Stage 6: Business Analysis
--- Query 1: Cluster-wise Operational Analysis
+
+-- =====================================================
+-- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
+-- FILE: 06_business_analysis.sql
+-- PURPOSE: Business and Operational Analysis
+-- MYSQL 8.0+
+-- =====================================================
+
+USE MYDATA;
+
+
+-- QUERY 1: Cluster-wise Operational Analysis
 
 SELECT
     c.cluster_name,
@@ -25,10 +35,11 @@ FROM clusters c
 JOIN sites s
     ON c.cluster_id = s.cluster_id
 
-GROUP BY c.cluster_name
+GROUP BY c.cluster_id, c.cluster_name
 ORDER BY active_sites DESC;
 
--- Query 2: Fault Severity Analysis
+
+-- QUERY 2: Fault Severity Analysis
 
 SELECT
     severity,
@@ -38,8 +49,7 @@ GROUP BY severity
 ORDER BY total_faults DESC;
 
 
-
--- Query 3: Technician Workload Analysis
+-- QUERY 3: Technician Workload Analysis
 
 SELECT
     t.technician_code,
@@ -59,7 +69,8 @@ GROUP BY
 ORDER BY total_assigned_faults DESC;
 
 
--- Query 4: Vendor Fault Analysis
+-- QUERY 4: Vendor Fault Workload Analysis
+-- Synthetic vendor allocations; not a performance ranking.
 
 SELECT
     v.vendor_code,
@@ -79,7 +90,7 @@ GROUP BY
 ORDER BY total_faults DESC;
 
 
--- Query 5: Maintenance Activity Analysis
+-- QUERY 5: Maintenance Activity Analysis
 
 SELECT
     maintenance_type,
@@ -89,7 +100,7 @@ GROUP BY maintenance_type
 ORDER BY total_activities DESC;
 
 
--- Query 6: Site Uptime Analysis
+-- QUERY 6: Lowest 10 Sites by Uptime
 
 SELECT
     s.site_code,
@@ -101,25 +112,27 @@ JOIN sites s
     ON sp.site_id = s.site_id
 JOIN clusters c
     ON s.cluster_id = c.cluster_id
-ORDER BY sp.uptime_percentage ASC
+ORDER BY
+    sp.uptime_percentage ASC,
+    s.site_code
 LIMIT 10;
 
 
--- Query 7: Cluster-wise Fault Analysis
+-- QUERY 7: Cluster-wise Fault Analysis
 
 SELECT
     c.cluster_name,
     COUNT(f.fault_id) AS total_faults
 FROM clusters c
-JOIN sites s
+LEFT JOIN sites s
     ON c.cluster_id = s.cluster_id
-JOIN faults f
+LEFT JOIN faults f
     ON s.site_id = f.site_id
-GROUP BY c.cluster_name
+GROUP BY c.cluster_id, c.cluster_name
 ORDER BY total_faults DESC;
 
 
--- Query 8: Maintenance Status Analysis
+-- QUERY 8: Maintenance Status Analysis
 
 SELECT
     maintenance_status,
@@ -129,7 +142,7 @@ GROUP BY maintenance_status
 ORDER BY total_activities DESC;
 
 
--- Query 9: Diesel Consumption Analysis
+-- QUERY 9: Top 10 Sites by Diesel Consumption
 
 SELECT
     s.site_code,
@@ -140,11 +153,13 @@ JOIN sites s
     ON p.site_id = s.site_id
 JOIN clusters c
     ON s.cluster_id = c.cluster_id
-ORDER BY p.diesel_consumption_liters DESC
+ORDER BY
+    p.diesel_consumption_liters DESC,
+    s.site_code
 LIMIT 10;
 
 
--- Query 10: Average Uptime by Cluster
+-- QUERY 10: Average Uptime by Cluster
 
 SELECT
     c.cluster_name,
@@ -154,5 +169,6 @@ JOIN sites s
     ON c.cluster_id = s.cluster_id
 JOIN site_performance sp
     ON s.site_id = sp.site_id
-GROUP BY c.cluster_name
+GROUP BY c.cluster_id, c.cluster_name
 ORDER BY average_uptime DESC;
+
