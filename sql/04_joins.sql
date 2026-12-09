@@ -3,8 +3,10 @@
 -- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
 -- FILE: 04_joins.sql
 -- PURPOSE: Relational analysis using SQL JOINs
+-- MYSQL 8.0+
 -- =====================================================
 
+USE MYDATA;
 
 -- QUERY 1: Display sites with their cluster information
 
@@ -20,7 +22,9 @@ FROM sites S
 INNER JOIN clusters C
     ON S.cluster_id = C.cluster_id
 ORDER BY C.cluster_name, S.site_code;
--- shows result 100 rows
+
+-- Expected result: 100 rows
+
 
 -- QUERY 2: Identify clusters without assigned sites
 
@@ -34,7 +38,8 @@ LEFT JOIN sites S
     ON C.cluster_id = S.cluster_id
 WHERE S.site_id IS NULL;
 
--- shows result 0 rows
+-- Expected result: 0 rows
+
 
 -- QUERY 3: Identify sites without recorded fault records
 
@@ -49,10 +54,11 @@ LEFT JOIN faults F
 WHERE F.fault_id IS NULL
 ORDER BY S.site_id;
 
--- shows result 90 rows
+-- Expected result: 80 rows
 
 
--- QUERY 4: Display fault details with site and technician information
+-- QUERY 4: Display fault details with site
+-- and technician information
 
 SELECT
     F.fault_id,
@@ -69,9 +75,11 @@ LEFT JOIN technicians T
     ON F.technician_id = T.technician_id
 ORDER BY F.fault_id;
 
--- shows result 20 rows
+-- Expected result: 20 rows
 
--- QUERY 5: Display maintenance details with site and vendor information
+
+-- QUERY 5: Display maintenance details
+-- with site and vendor information
 
 SELECT
     M.maintenance_id,
@@ -88,7 +96,7 @@ LEFT JOIN vendors V
     ON M.vendor_id = V.vendor_id
 ORDER BY M.maintenance_date;
 
--- shows result 20 rows
+-- Expected result: 20 rows
 
 
 -- QUERY 6: Count faults assigned to each technician
@@ -106,4 +114,5 @@ GROUP BY
     T.specialization
 ORDER BY total_faults DESC;
 
--- shows result 10 rows
+-- Expected result: 10 rows
+
