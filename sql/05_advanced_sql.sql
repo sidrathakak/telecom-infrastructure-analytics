@@ -1,5 +1,16 @@
 
--- Query 1: Classify sites using CASE
+-- =====================================================
+-- PROJECT: TELECOM INFRASTRUCTURE OPERATIONS ANALYTICS
+-- FILE: 05_advanced_sql.sql
+-- PURPOSE: Advanced SQL Analysis
+-- MYSQL 8.0+
+-- =====================================================
+
+USE MYDATA;
+
+
+-- QUERY 1: Classify sites using CASE
+
 SELECT
     site_code,
     zone,
@@ -16,7 +27,8 @@ FROM sites
 ORDER BY site_code;
 
 
--- Query 2: Count sites by operational category
+-- QUERY 2: Count sites by operational category
+
 SELECT
     CASE
         WHEN operational_status = 'Active'
@@ -31,7 +43,8 @@ GROUP BY site_category
 ORDER BY total_sites DESC;
 
 
--- Query 3: Daily fault reporting trend
+-- QUERY 3: Daily fault reporting trend
+
 SELECT
     DATE(reported_date) AS fault_date,
     COUNT(*) AS total_faults
@@ -40,7 +53,7 @@ GROUP BY DATE(reported_date)
 ORDER BY fault_date;
 
 
--- Query 4: Monthly Fault Analysis
+-- QUERY 4: Monthly fault analysis
 
 SELECT
     DATE_FORMAT(reported_date, '%Y-%m') AS fault_month,
@@ -50,7 +63,8 @@ GROUP BY DATE_FORMAT(reported_date, '%Y-%m')
 ORDER BY fault_month;
 
 
--- Query 5: Combine sites with faults and maintenance records
+-- QUERY 5: Combine sites with faults and maintenance records
+-- UNION removes duplicate site IDs
 
 SELECT site_id
 FROM faults
@@ -63,7 +77,7 @@ FROM maintenance
 ORDER BY site_id;
 
 
--- Query 6: Combine fault and maintenance site records
+-- QUERY 6: Combine fault and maintenance site records
 -- UNION ALL retains duplicates
 
 SELECT site_id
@@ -77,7 +91,7 @@ FROM maintenance
 ORDER BY site_id;
 
 
--- Query 7: Sites with above-average downtime
+-- QUERY 7: Sites with above-average downtime
 
 SELECT
     site_id,
@@ -90,7 +104,7 @@ WHERE downtime_hours > (
 ORDER BY downtime_hours DESC;
 
 
--- Query 8: Average downtime by cluster using CTE
+-- QUERY 8: Average downtime by cluster using CTE
 
 WITH cluster_downtime AS (
     SELECT
@@ -111,7 +125,7 @@ FROM cluster_downtime
 ORDER BY average_downtime DESC;
 
 
--- Query 9: Rank sites by downtime within each cluster
+-- QUERY 9: Rank sites by downtime within each cluster
 
 SELECT
     c.cluster_name,
@@ -131,9 +145,9 @@ ORDER BY
     downtime_rank;
 
 
--- Query 10: Create a site performance view
+-- QUERY 10: Create a site performance view
 
-CREATE VIEW site_performance_report AS
+CREATE OR REPLACE VIEW site_performance_report AS
 SELECT
     s.site_code,
     c.cluster_name,
@@ -148,8 +162,10 @@ JOIN clusters c
 JOIN site_performance sp
     ON s.site_id = sp.site_id;
 
+
 -- Retrieve data from the view
 
 SELECT *
 FROM site_performance_report
 ORDER BY downtime_hours DESC;
+
