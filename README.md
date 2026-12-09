@@ -12,7 +12,7 @@ The project covers site operations, clusters, technicians, vendors, faults, main
 
 ## Tools & Technologies
 
-- **MySQL 8:** Database creation, table management, SQL queries, joins, and data validation.
+- **MYSQL 8.0+:** Database creation, table management, SQL queries, joins, and data validation.
 - **Power BI Desktop:** Data modeling, DAX measures, and interactive dashboards.
 - **Power Query:** Data inspection and transformation.
 - **DAX:** KPI calculations and business metrics.
